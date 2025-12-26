@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terari WhatsApp Unban</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        :root {
+            --primary-black: #000000;
+            --secondary-black: #111111;
+            --light-gray: #f5f5f5;
+            --medium-gray: #888888;
+            --dark-gray: #333333;
+            --accent-gray: #555555;
+        }
+        
+        body {
+            background-color: var(--primary-black);
+            color: var(--light-gray);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--primary-black);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        
+        .loading-logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-bottom: 30px;
+            border: 3px solid var(--light-gray);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+        }
+        
+        .loading-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .loading-text {
+            font-size: 2rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            color: var(--light-gray);
+        }
+        
+        .loading-subtext {
+            font-size: 1.2rem;
+            color: var(--medium-gray);
+            margin-bottom: 40px;
+            text-align: center;
+            padding: 0 20px;
+        }
+        
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid transparent;
+            border-top: 3px solid var(--light-gray);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Main Content */
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+            display: none;
+        }
+        
+        /* Header */
+        .main-header {
+            text-align: center;
+            padding: 30px 0;
+            border-bottom: 1px solid var(--dark-gray);
+            margin-bottom: 30px;
+        }
+        
+        .main-logo {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 20px;
+            border: 2px solid var(--light-gray);
+        }
+        
+        .main-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .main-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--light-gray);
+            margin-bottom: 5px;
+        }
+        
+        .main-subtitle {
+            font-size: 1rem;
+            color: var(--medium-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Form Section */
+        .form-section {
+            background-color: var(--secondary-black);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid var(--dark-gray);
+        }
+        
+        .form-title {
+            font-size: 1.2rem;
+            color: var(--light-gray);
+            margin-bottom: 20px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        .input-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--light-gray);
+            font-size: 0.9rem;
+        }
+        
+        .phone-input {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-black);
+            border: 1px solid var(--dark-gray);
+            border-radius: 8px;
+            color: var(--light-gray);
+            font-size: 1rem;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+        
+        .phone-input:focus {
+            outline: none;
+            border-color: var(--medium-gray);
+        }
+        
+        .option-group {
+            margin-top: 25px;
+        }
+        
+        .option-label {
+            display: block;
+            margin-bottom: 12px;
+            font-weight: 600;
+            color: var(--light-gray);
+            font-size: 0.9rem;
+            text-align: center;
+            text-transform: uppercase;
+        }
+        
+        .option-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .option-btn {
+            background-color: var(--primary-black);
+            border: 1px solid var(--dark-gray);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--light-gray);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+        
+        .option-btn:hover {
+            border-color: var(--medium-gray);
+            background-color: var(--dark-gray);
+        }
+        
+        .option-btn.active {
+            border-color: var(--light-gray);
+            background-color: var(--dark-gray);
+        }
+        
+        .unban-btn {
+            background-color: var(--light-gray);
+            color: var(--primary-black);
+            border: none;
+            width: 100%;
+            padding: 18px;
+            font-size: 1rem;
+            font-weight: 800;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 20px;
+        }
+        
+        .unban-btn:hover {
+            background-color: var(--medium-gray);
+        }
+        
+        /* VIP Section */
+        .vip-section {
+            background-color: var(--secondary-black);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 1px solid var(--dark-gray);
+            text-align: center;
+        }
+        
+        .vip-title {
+            font-size: 1.1rem;
+            color: var(--light-gray);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .vip-description {
+            font-size: 0.9rem;
+            color: var(--medium-gray);
+            line-height: 1.5;
+        }
+        
+        /* Success Message */
+        .success-message {
+            display: none;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--medium-gray);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .success-message i {
+            font-size: 2.5rem;
+            color: var(--light-gray);
+            margin-bottom: 15px;
+        }
+        
+        .success-message h3 {
+            color: var(--light-gray);
+            margin-bottom: 10px;
+        }
+        
+        .success-message p {
+            color: var(--medium-gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Email Modal */
+        .email-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: var(--secondary-black);
+            border-radius: 10px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            border: 1px solid var(--dark-gray);
+            text-align: center;
+        }
+        
+        .modal-content h3 {
+            color: var(--light-gray);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .modal-content p {
+            color: var(--medium-gray);
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        
+        .modal-btn {
+            padding: 12px 25px;
+            border-radius: 6px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .modal-btn.primary {
+            background-color: var(--light-gray);
+            color: var(--primary-black);
+        }
+        
+        .modal-btn.secondary {
+            background-color: transparent;
+            color: var(--light-gray);
+            border: 1px solid var(--dark-gray);
+        }
+        
+        .modal-btn:hover {
+            opacity: 0.9;
+        }
+        
+        /* Copy to Clipboard */
+        .copy-section {
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .copy-btn {
+            background-color: var(--dark-gray);
+            color: var(--light-gray);
+            border: 1px solid var(--medium-gray);
+            border-radius: 6px;
+            padding: 12px;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .copy-btn:hover {
+            background-color: var(--accent-gray);
+        }
+        
+        .copy-success {
+            color: #4CAF50;
+            font-size: 0.9rem;
+            text-align: center;
+            display: none;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid var(--dark-gray);
+            margin-top: 40px;
+            font-size: 0.8rem;
+            color: var(--medium-gray);
+        }
+        
+        .powered-by {
+            color: var(--light-gray);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .form-section, .vip-section {
+                padding: 20px 15px;
+            }
+            
+            .main-title {
+                font-size: 1.5rem;
+            }
+            
+            .loading-text {
+                font-size: 1.5rem;
+            }
+            
+            .loading-subtext {
+                font-size: 1rem;
+            }
+            
+            .modal-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-logo">
+            <img src="https://files.catbox.moe/9lwdwh.jpeg" alt="Terari Logo" onerror="this.src='https://via.placeholder.com/120/000000/FFFFFF?text=T'">
+        </div>
+        <div class="loading-text">TERARI UNBANNED</div>
+        <div class="loading-subtext">VIP METODE UNBANNED APPS</div>
+        <div class="loading-spinner"></div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="container" id="mainContainer">
+        <header class="main-header">
+            <div class="main-logo">
+                <img src="https://files.catbox.moe/9lwdwh.jpeg" alt="Terari Logo" onerror="this.src='https://via.placeholder.com/100/000000/FFFFFF?text=T'">
+            </div>
+            <h1 class="main-title">TERARI UNBANNED</h1>
+            <p class="main-subtitle">VIP UNBAN WHATSAPP</p>
+        </header>
+        
+        <main>
+            <div class="form-section">
+                <h2 class="form-title">NOMOR WHATSAPP</h2>
+                
+                <div class="input-group">
+                    <label class="input-label">MASUKKAN NOMOR</label>
+                    <input type="text" class="phone-input" id="phoneNumber" placeholder="+628XXXXXXXXXX" maxlength="15">
+                </div>
+                
+                <div class="option-group">
+                    <label class="option-label">PILIH OPSI UNBAN</label>
+                    <div class="option-buttons">
+                        <button class="option-btn clickable" data-option="spam">OPSI SPAM</button>
+                        <button class="option-btn clickable" data-option="permanent-hard">PERMANENT HARD</button>
+                        <button class="option-btn clickable" data-option="permanent-batu-lumut">PERMANENT BATU LUMUT</button>
+                    </div>
+                </div>
+                
+                <button class="unban-btn clickable" id="unbanBtn">
+                    <i class="fas fa-paper-plane"></i> KIRIM PERMOHONAN
+                </button>
+                
+                <div class="copy-section" id="copySection">
+                    <button class="copy-btn" id="copyEmailBtn">
+                        <i class="far fa-copy"></i> SALIN EMAIL KE CLIPBOARD
+                    </button>
+                    <div class="copy-success" id="copySuccess">
+                        <i class="fas fa-check"></i> Email berhasil disalin ke clipboard!
+                    </div>
+                </div>
+                
+                <div class="success-message" id="successMessage">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>PERMOHONAN BERHASIL DIKIRIM!</h3>
+                    <p>Permohonan unban WhatsApp Anda telah dikirim ke support@whatsapp.com</p>
+                </div>
+            </div>
+            
+            <div class="vip-section">
+                <h3 class="vip-title">VIP METODE UNBANNED APPS</h3>
+                <p class="vip-description">Layanan premium unban WhatsApp dengan metode khusus dan tingkat keberhasilan tinggi.</p>
+            </div>
+        </main>
+        
+        <footer>
+            <p>&copy; 2023 TERARI UNBANNED SERVICE</p>
+            <p class="powered-by">POWERED BY TERARI</p>
+            <p><i class="fas fa-envelope"></i> support@whatsapp.com</p>
+        </footer>
+    </div>
+    
+    <!-- Email Modal -->
+    <div class="email-modal" id="emailModal">
+        <div class="modal-content">
+            <h3><i class="fas fa-envelope"></i> BUKA APLIKASI EMAIL</h3>
+            <p>Permohonan unban WhatsApp Anda sudah siap. Silakan pilih salah satu opsi:</p>
+            
+            <div class="modal-buttons">
+                <button class="modal-btn primary" id="openEmailBtn">
+                    <i class="fas fa-external-link-alt"></i> BUKA EMAIL
+                </button>
+                <button class="modal-btn secondary" id="copyManualBtn">
+                    <i class="far fa-copy"></i> SALIN TEKS
+                </button>
+                <button class="modal-btn secondary" id="closeModalBtn">
+                    <i class="fas fa-times"></i> BATAL
+                </button>
+            </div>
+            
+            <div class="copy-section" id="modalCopySection">
+                <button class="copy-btn" id="modalCopyBtn">
+                    <i class="far fa-copy"></i> SALIN SEMUA TEKS KE CLIPBOARD
+                </button>
+                <div class="copy-success" id="modalCopySuccess">
+                    <i class="fas fa-check"></i> Teks berhasil disalin ke clipboard!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Element references
+        const loadingScreen = document.getElementById('loadingScreen');
+        const mainContainer = document.getElementById('mainContainer');
+        const optionButtons = document.querySelectorAll('.option-btn');
+        const unbanBtn = document.getElementById('unbanBtn');
+        const phoneNumberInput = document.getElementById('phoneNumber');
+        const successMessage = document.getElementById('successMessage');
+        const emailModal = document.getElementById('emailModal');
+        const openEmailBtn = document.getElementById('openEmailBtn');
+        const copyManualBtn = document.getElementById('copyManualBtn');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const copySection = document.getElementById('copySection');
+        const copyEmailBtn = document.getElementById('copyEmailBtn');
+        const copySuccess = document.getElementById('copySuccess');
+        const modalCopySection = document.getElementById('modalCopySection');
+        const modalCopyBtn = document.getElementById('modalCopyBtn');
+        const modalCopySuccess = document.getElementById('modalCopySuccess');
+        
+        // Global variables
+        let selectedOption = 'spam';
+        let currentEmailBody = '';
+        let currentEmailSubject = '';
+        
+        // Show loading screen for 3 seconds then show main content
+        setTimeout(() => {
+            loadingScreen.style.opacity = '0';
+            loadingScreen.style.visibility = 'hidden';
+            
+            setTimeout(() => {
+                mainContainer.style.display = 'block';
+            }, 500);
+        }, 3000);
+        
+        // Option button click handlers
+        optionButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                optionButtons.forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                // Set selected option
+                selectedOption = this.getAttribute('data-option');
+                
+                // Add animation effect
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 200);
+            });
+        });
+        
+        // Format phone number input
+        phoneNumberInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            
+            if (value.length > 0) {
+                value = '+' + value;
+            }
+            
+            e.target.value = value;
+        });
+        
+        // Phone number validation for all country codes
+        function isValidPhoneNumber(phone) {
+            const phoneRegex = /^\+\d{1,4}\d{6,14}$/;
+            return phoneRegex.test(phone);
+        }
+        
+        // Generate email content
+        function generateEmailContent(phoneNumber) {
+            let emailBody = '';
+            let emailSubject = '';
+            
+            switch(selectedOption) {
+                case 'spam':
+                    emailSubject = `Pembicaraan mengenai akun whatsapp saya : ${phoneNumber}`;
+                    emailBody = `Pembicaraan mengenai akun whatsapp saya : ${phoneNumber}. Dan berdiskusi Kepada anda Yth tim dukungan whatsapp
+
+Dengan ini, Saya ingin melakukan tanya jawab mengenai akun whatsapp saya, apakah anda bersedia untuk menjawab pertanyaan saya? Respon pesan saya jika dapat melanjutkan obrolan mengenai akun whatsapp Bussiness saya. Hormat saya (Terari)
+
+Pesan Sebelumnya yang anda berikan kepada saya mengenai akun whatsapp saya :
+
+Tentu, saya dengan senang hati membantu Anda dengan pertanyaan tentang akun WhatsApp Business Anda. Silakan ajukan pertanyaan Anda, dan saya akan berusaha menjawabnya dengan informasi yang akurat dan relevan.
+
+Jawab saya yang jelas dan detail mengenai akun whatsapp saya yang terblokir dan ingin menyelesaikan atau memulihkan akun whatsapp nya yaitu :
+
+Hallo, Yth tim dukungan whatsapp terimakasih atas respon dan tanggapan anda dengan baik. Tetapi Dapatkah anda membantu saya menyelesaikan pemblokiran akun whatsapp saya yang di sebab kan karena saat saya memasuki akun whatsapp bussiness yang saya miliki tertulis saya tidak bisa melogin kan nya saya akan menjelaskan Hal-hal ini terjadi karena konflik apa :
+
+Sebelumnya saya mendapatkan notifikasi bahwa whatsapp Bussiness update Maka saya ingin mengupdatenya karena saya ingin merasakan fitur-fitur baru dan canggih, tetapi masalah nya saya ke binggung an saat saya ingin memasukan nomor whatsapp tertulis " Akun anda Telah terbanned " Saya saat melihat nomor saya sangat ke binggung an karena itu nomor saya satu satu nya yang sangat penting 
+
+Dan saya di rekomendasi untuk mengajukan banding kepada Tim pusat dukungan whatsapp saya sudah melakukan banding kurang lebih 30 hari. Dengan nomor whatsapp [${phoneNumber}] , dan karena sangat sedih dan terkejut melihat saat banding tidak terpulihkan dan akun whatsapp saya tidak bisa di gunakan, saya sangat sedih karena itu nomor buat saya bekerja dan ada berbagai data data penting intinya itu nomor sangat penting bagi saya. Semoga anda melihat detail dan informasi yang saya berikan. 
+
+Setelah saya mengajukan banding ini, Semoga sampai ke tim dukungan whatsapp yang di dukung oleh meta ai canggih dan mohon bantuan nya, semoga anda dapat membantu sebaik mungkin
+
+Dengan ini saya berharap, bahwasanya Akun whatsapp saya dapat terpulihkan atau di gunakan kembali untuk bekerja saya terimakasih.`;
+                    break;
+                    
+                case 'permanent-hard':
+                    emailSubject = `Domande relative al mio account WhatsApp bloccato`;
+                    emailBody = `Domande relative al mio account WhatsApp bloccato.
+
+Al team di supporto di WhatsApp Messenger,
+ 
+Mi chiamo [RanzyAlexsandra] e vorrei presentare un appello per il mio account WhatsApp che è stato bloccato permanentemente. Non riesco più ad accedere al mio account WhatsApp [${phoneNumber}] perché è stato bloccato improvvisamente da WhatsApp.
+ 
+Sono convinto che si tratti di un errore del sistema e non di una violazione da parte mia. Ho utilizzato l'applicazione WhatsApp ufficiale e l'ho scaricata da una fonte ufficiale, come segue: [https://www.whatsapp.com/download].
+ 
+Sono convinto che il blocco del mio account WhatsApp sia dovuto a un malinteso imprevisto o a un errore del sistema di WhatsApp. Chiedo gentilmente al team di supporto di WhatsApp di ripristinare il mio account WhatsApp bloccato in modo che io possa accedervi di nuovo, perché voglio usare il mio account WhatsApp per comunicare con i miei cari.
+ 
+Spero che il team di supporto di WhatsApp Messenger ripristini al più presto il mio account WhatsApp.
+ 
+Grazie per l'attenzione e la collaborazione.
+ 
+Cordiali saluti,
+[Terari]
+[${phoneNumber}]`;
+                    break;
+                    
+                case 'permanent-batu-lumut':
+                    emailSubject = `Solicitud de apelación para cuenta de WhatsApp bloqueada`;
+                    emailBody = `Estimado equipo de soporte de WhatsApp Business:
+
+Mi nombre es [Kim Jong Un], propietario legítimo del número ${phoneNumber}. Por medio de la presente, deseo presentar una solicitud de apelación respecto al bloqueo de mi cuenta.
+Desconozco el motivo por el cual mi número fue bloqueado hace aproximadamente entre una semana y un mes. Hasta el momento, no he recibido información clara sobre las razones de dicha suspensión ni se ha restablecido mi acceso.
+
+Les ruego amablemente que restablezcan mi cuenta lo antes posible, ya que la utilizo para comunicarme con mis familiares y contactos personales importantes.
+
+Agradezco de antemano su atención y pronta respuesta.
+
+Atentamente,
+[TERARI]`;
+                    break;
+            }
+            
+            return { emailSubject, emailBody };
+        }
+        
+        // Copy to clipboard function
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                return true;
+            }).catch(err => {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    return true;
+                } catch (err) {
+                    return false;
+                } finally {
+                    document.body.removeChild(textArea);
+                }
+            });
+        }
+        
+        // Unban button click handler
+        unbanBtn.addEventListener('click', function() {
+            const phoneNumber = phoneNumberInput.value.trim();
+            
+            // Validate phone number
+            if (!phoneNumber) {
+                alert('Silakan masukkan nomor WhatsApp yang ingin diunban');
+                phoneNumberInput.focus();
+                return;
+            }
+            
+            // Validate phone number format (supports all countries)
+            if (!isValidPhoneNumber(phoneNumber)) {
+                alert('Format nomor tidak valid. Pastikan nomor diawali dengan kode negara (contoh: +62, +1, +44) diikuti oleh nomor telepon.');
+                phoneNumberInput.focus();
+                return;
+            }
+            
+            // Generate email content
+            const emailContent = generateEmailContent(phoneNumber);
+            currentEmailSubject = emailContent.emailSubject;
+            currentEmailBody = emailContent.emailBody;
+            
+            // Show modal instead of directly opening email
+            emailModal.style.display = 'flex';
+            
+            // Button animation
+            this.innerHTML = '<i class="fas fa-check"></i> PERMOHONAN SIAP';
+            this.style.backgroundColor = '#444';
+            
+            // Reset button after 3 seconds
+            setTimeout(() => {
+                this.innerHTML = '<i class="fas fa-paper-plane"></i> KIRIM PERMOHONAN';
+                this.style.backgroundColor = '';
+            }, 3000);
+            
+            // Show copy section
+            copySection.style.display = 'block';
+        });
+        
+        // Open email button in modal
+        openEmailBtn.addEventListener('click', function() {
+            const mailtoLink = `mailto:support@whatsapp.com?subject=${encodeURIComponent(currentEmailSubject)}&body=${encodeURIComponent(currentEmailBody)}`;
+            
+            // Create a temporary link to trigger email client
+            const tempLink = document.createElement('a');
+            tempLink.href = mailtoLink;
+            tempLink.target = '_blank';
+            tempLink.rel = 'noopener noreferrer';
+            tempLink.style.display = 'none';
+            document.body.appendChild(tempLink);
+            
+            // Trigger click with user gesture (this is allowed)
+            tempLink.click();
+            
+            // Remove the temporary link
+            setTimeout(() => {
+                document.body.removeChild(tempLink);
+            }, 100);
+            
+            // Close modal
+            emailModal.style.display = 'none';
+            
+            // Show success message
+            successMessage.style.display = 'block';
+            
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 5000);
+        });
+        
+        // Copy email text button in modal
+        copyManualBtn.addEventListener('click', function() {
+            modalCopySection.style.display = 'block';
+        });
+        
+        // Copy full text button
+        modalCopyBtn.addEventListener('click', function() {
+            const fullText = `Subject: ${currentEmailSubject}\n\n${currentEmailBody}`;
+            
+            if (copyToClipboard(fullText)) {
+                modalCopySuccess.style.display = 'block';
+                setTimeout(() => {
+                    modalCopySuccess.style.display = 'none';
+                }, 3000);
+            } else {
+                alert('Gagal menyalin teks. Silakan coba manual.');
+            }
+        });
+        
+        // Copy email only button
+        copyEmailBtn.addEventListener('click', function() {
+            const emailText = `support@whatsapp.com`;
+            
+            if (copyToClipboard(emailText)) {
+                copySuccess.style.display = 'block';
+                setTimeout(() => {
+                    copySuccess.style.display = 'none';
+                }, 3000);
+            } else {
+                alert('Gagal menyalin email. Silakan salin manual: support@whatsapp.com');
+            }
+        });
+        
+        // Close modal button
+        closeModalBtn.addEventListener('click', function() {
+            emailModal.style.display = 'none';
+        });
+        
+        // Close modal when clicking outside
+        emailModal.addEventListener('click', function(e) {
+            if (e.target === emailModal) {
+                emailModal.style.display = 'none';
+            }
+        });
+        
+        // Set first option as active by default
+        if (optionButtons.length > 0) {
+            optionButtons[0].classList.add('active');
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Terari Unbanned Website Loaded');
+        });
+    </script>
+</body>
+</html>
